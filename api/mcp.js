@@ -372,4 +372,4 @@ module.exports=(req,res)=>{
   if(!m||!m.method) return reply({jsonrpc:'2.0',id:null,error:{code:-32700,message:'Permintaan tidak valid'}},400);
   if(m.id===undefined){res.statusCode=202;return res.end();}
   const ok=result=>reply({jsonrpc:'2.0',id:m.id,result});
-  if(m.method==='initialize') return ok({protocolV
+    if(m.method==='initialize') return ok({protocolVersion:m.params?.protocolVersion||'2025-03-26',capabilities:{tools:{}},serverInfo:{name:'stripemotions',version:'1.0.0'}});
